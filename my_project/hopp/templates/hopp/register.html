@@ -1,0 +1,31 @@
+{% extends "hopp/base.html" %}
+
+{% block title %}Enregistrement{% endblock %}
+
+{% block main %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100" style="background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);">
+    <div class="card shadow-lg border-0 p-4" style="max-width: 420px; width: 100%; border-radius: 20px;">
+        
+        <!-- Titre -->
+        <h2 class="text-center mb-4 fw-bold text-primary">Créer un compte</h2>
+        
+        <!-- Formulaire -->
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group mb-3">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" style="border-radius: 10px;">
+                🚀 S'inscrire
+            </button>
+        </form>
+        
+        <!-- Lien vers connexion -->
+        <div class="text-center mt-4">
+            <small class="text-muted">Déjà un compte ? 
+                <a href="{% url 'login' %}" class="text-decoration-none fw-semibold text-primary">Connectez-vous</a>
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}

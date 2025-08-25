@@ -1,0 +1,72 @@
+{% extends "hopp/base.html" %}
+
+{% block title %}Votez{% endblock %}
+
+{% block main %}
+<div class="row">
+    <div class="col-lg-8 col-lg-offset-2">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Votez</h3>
+            </div> 
+<div class="panel-body">
+    <div class="row">
+        <div class="col-lg-12">
+            <h2>{{ hopp.question }}</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <hr>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    {% if hopp.question_type == 'single_choice' %}
+                        <div class="radio">
+                            <label>
+                                <input type="radio" name="hopp" value="option1">
+                                {{ hopp.option_one }}
+                            </label> &nbsp;
+                            <label>
+                                <input type="radio" name="hopp" value="option2">
+                                {{ hopp.option_two }}
+                            </label> &nbsp;
+                            <label>
+                                <input type="radio" name="hopp" value="option3">
+                                {{ hopp.option_three }}
+                            </label> &nbsp;
+                        </div>
+                    {% elif hopp.question_type == 'multiple_choice' %}
+                        <div class="checkbox">
+                            <label>
+                                <input type="checkbox" name="multiple_choice" value="option1">
+                                {{ hopp.option_one }}
+                            </label> &nbsp;
+                            <label>
+                                <input type="checkbox" name="multiple_choice" value="option2">
+                                {{ hopp.option_two }}
+                            </label> &nbsp;
+                            <label>
+                                <input type="checkbox" name="multiple_choice" value="option3">
+                                {{ hopp.option_three }}
+                            </label> &nbsp;
+                        </div>
+                    {% elif hopp.question_type == 'short_answer' %}
+                        <div class="form-group">
+                            <label for="short_answer">Votre réponse</label>
+                            <input type="text" class="form-control" name="short_answer" id="short_answer">
+                        </div>
+                    {% endif %}
+                </div>
+
+                <hr />
+
+                <button type="submit" class="btn btn-info">
+                    Soumettre
+                </button>
+            </form>
+        </div>
+    </div>
+</div> 
+{% endblock %} 

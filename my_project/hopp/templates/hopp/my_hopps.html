@@ -1,0 +1,28 @@
+{% extends "hopp/base.html" %}
+{% block title %}Mes sondages{% endblock %}
+
+{% block main %}
+<div class="list-group-item">
+    <div class="panel panel-default">
+        {% if user_hopps %}
+            <div class="list-group">
+                {% for hopp in user_hopps %}
+                    <div class="list-group-item">
+                        <strong>{{ hopp.question }}</strong> 
+                        <div class="btn-group" role="group" aria-label="Actions">
+                            <a href="{% url 'edit_hopp' hopp.id %}" class="btn btn-info">Edit</a>
+                            <form action="{% url 'delete_hopp' hopp.id %}" method="post" class="delete-form">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No hopps found.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

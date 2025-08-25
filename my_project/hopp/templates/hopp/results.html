@@ -1,0 +1,61 @@
+{% extends "hopp/base.html" %}
+
+{% block title %}Résultats{% endblock %}
+
+{% block main %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h1 class="card-title">Les Résultats</h1>
+                </div>
+                <div class="card-body">
+                    <h3>{{ hopp.question }}</h3>
+
+                    {% if hopp.question_type == 'single_choice' %}
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item">{{ hopp.option_one }} &mdash; <strong>{{ hopp.option_one_count }}</strong> </li>
+                            <li class="list-group-item">{{ hopp.option_two }} &mdash; <strong>{{ hopp.option_two_count }}</strong> </li>
+                            <li class="list-group-item">{{ hopp.option_three }} &mdash; <strong>{{ hopp.option_three_count }}</strong> </li>
+                        </ul>
+                        <div class="card-footer">
+                            Total &mdash; <strong>{{ hopp.total }}</strong>
+                        </div>
+                    {% endif %}
+
+                    {% if hopp.question_type == 'multiple_choice' %}
+                        <h4>Choix multiples sélectionnés :</h4>
+                        {% if hopp.multiple_choice %}
+                            <ul class="list-group mb-3">
+                                {% for choice in hopp.get_multiple_choices %}
+                                    <li class="list-group-item">{{ choice }}</li>
+                                {% endfor %}
+                            </ul>
+                            
+                            {% endif %}
+                        
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item">{{ hopp.option_one }} &mdash; <strong>{{ hopp.option_one_count }}</strong> </li>
+                            <li class="list-group-item">{{ hopp.option_two }} &mdash; <strong>{{ hopp.option_two_count }}</strong> </li>
+                            <li class="list-group-item">{{ hopp.option_three }} &mdash; <strong>{{ hopp.option_three_count }}</strong> </li>
+                        </ul>
+                        <div class="card-footer">
+                            Total &mdash; <strong>{{ hopp.total }}</strong>
+                        </div>
+                    {% endif %}
+
+                    {% if hopp.question_type == 'short_answer' %}
+                        <h4>Réponse :</h4>
+                        {% if hopp.short_answer %}
+                            <p>{{ hopp.short_answer }}</p>
+                        {% else %}
+                            <p>Aucune réponse fournie.</p>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

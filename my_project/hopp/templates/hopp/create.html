@@ -1,0 +1,65 @@
+{% extends "hopp/base.html" %} 
+
+{% load widget_tweaks %} 
+
+{% block title %}Créer un sondage{% endblock %} 
+
+{% block main %}
+<div class="row">
+    <div class="col-lg-8 col-lg-offset-2">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Créer un nouveau sondage</h3> 
+            </div>
+            {% if user.is_superuser %}
+                <form method="POST"> 
+                    {% csrf_token %} 
+
+                    <div class="form-group">
+                        <label for="id_question">Entrez la question du sondage</label>
+                        {% render_field form.question class="form-control" rows="3" %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_option_one">Choix 1</label>
+                        {% render_field form.option_one class="form-control" %}
+                        {% if form.option_one.errors %}
+                            <div class="text-danger">{{ form.option_one.errors }}</div> 
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_option_two">Choix 2</label>
+                        {% render_field form.option_two class="form-control" %}
+                        {% if form.option_two.errors %}
+                            <div class="text-danger">{{ form.option_two.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_option_three">Choix 3</label>
+                        {% render_field form.option_three class="form-control" %}
+                        {% if form.option_three.errors %}
+                            <div class="text-danger">{{ form.option_three.errors }}</div> 
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_question_type">Type de question</label>
+                        {% render_field form.question_type class="form-control" %}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Créer</button>
+                </form>
+            {% else %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger" role="alert">{{ message }}</div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-danger">Vous n'avez pas la permission de créer des sondages.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

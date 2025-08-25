@@ -1,0 +1,12 @@
+{% extends "hopp/base.html" %}
+
+{% block title %}Send Invitation{% endblock %}
+
+{% block main %}
+<h1>Envoyer une invitation</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-info">Envoyer</button>
+</form>
+{% endblock %}

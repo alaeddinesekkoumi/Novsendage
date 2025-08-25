@@ -1,0 +1,36 @@
+{% extends "hopp/base.html" %}
+{% load widget_tweaks %}
+{% block title %}Edit Hopp{% endblock %}
+
+{% block main %}
+<div class="container mt-5">
+    <h1 class="mb-4">Edit Hopp</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.question.label_tag }}
+            {{ form.question|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            {{ form.option_one.label_tag }}
+            {{ form.option_one|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            {{ form.option_two.label_tag }}
+            {{ form.option_two|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            {{ form.option_three.label_tag }}
+            {{ form.option_three|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            {{ form.question_type.label_tag }}
+            {{ form.question_type|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% url 'my_hopps' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

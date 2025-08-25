@@ -1,0 +1,16 @@
+# Fichiers Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Base de données locale
+db.sqlite3
+
+# Environnement virtuel
+venv/
+.env
+
+# Dossiers statiques et médias
+/staticfiles
+/media

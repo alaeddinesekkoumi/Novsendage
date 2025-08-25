@@ -1,0 +1,30 @@
+{% extends "hopp/base.html" %}
+
+{% block title %}Page d'accueil{% endblock %}
+
+
+{% block main %}
+<div class="row">
+    <div class="col-lg-8 col-lg-offset-2">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title d-flex p-1">Sondages disponibles</h3>
+            </div>
+
+            <ul class="list-group">
+                {% for hopp in hopps %}
+                <li class="list-group-item">
+                    <strong>{{ hopp.question }}</strong>
+                    <span class="btn-group" role="group" >&nbsp;&nbsp;&nbsp;&nbsp;
+                        <a href="{% url 'vote' hopp.id %}" type="button" class="btn btn-info">Vote</a>
+                        <a href="{% url 'results' hopp.id %}" type="button" class="btn btn-info">Voir les résultats</a> 
+                    </span>
+                </li>
+                
+                {% endfor %}
+            </ul>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
